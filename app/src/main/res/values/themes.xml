@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.BeanNote" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FFF8F3EE</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#FFF8F3EE</item>
+    </style>
+</resources>

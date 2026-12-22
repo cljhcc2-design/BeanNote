@@ -1,4 +1,5 @@
 package com.beanowners.beannote.ui
+import androidx.compose.runtime.saveable.rememberSaveable
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn

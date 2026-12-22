@@ -1,0 +1,77 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["data/**", "README.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack source bundle (if present)
+        run: |
+          if [ -f source.tar.gz.b64 ]; then
+            base64 -d source.tar.gz.b64 | tar xz
+            rm source.tar.gz.b64
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add -A
+            git commit -m "소스 풀기"
+            git push
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Create signing key on first run
+        run: |
+          if [ ! -f app/beannote-release.jks ]; then
+            keytool -genkeypair -keystore app/beannote-release.jks -alias beannote -keyalg RSA -keysize 2048 \
+              -validity 20000 -storepass beannote-store -keypass beannote-store \
+              -dname "CN=BeanOwners BeanNote, O=BeanOwners, C=KR"
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add app/beannote-release.jks
+            git commit -m "서명 키 생성"
+            git push
+          fi
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Build release APK
+        run: |
+          VER=$(cat VERSION | tr -d '[:space:]')
+          gradle :app:assembleRelease -PappVersionName=$VER -PappVersionCode=${{ github.run_number }} --no-daemon
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk out/BeanNote-$VER.apk
+          echo "VER=$VER" >> $GITHUB_ENV
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BeanNote-${{ env.VER }}
+          path: out/*.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="생두노트 v$VER"
+          if [ -f RELEASE_NOTES.md ]; then NOTES="$(cat RELEASE_NOTES.md)"; fi
+          if gh release view "v$VER" >/dev/null 2>&1; then
+            gh release upload "v$VER" out/*.apk --clobber
+          else
+            gh release create "v$VER" out/*.apk --title "생두노트 v$VER" --notes "$NOTES"
+          fi

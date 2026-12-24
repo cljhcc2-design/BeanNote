@@ -38,6 +38,9 @@ data class GreenBean(
     val flavor: String,
     val type: String,
     val note: String,
+    val base: String = name,
+    val baseEn: String = en,
+    val lineNote: String = "",
 )
 
 data class NewsItem(
@@ -105,6 +108,9 @@ data class BeanData(
                                 process = b.optString("process"), varieties = b.optString("varieties"),
                                 altitude = b.optString("altitude"), flavor = b.optString("flavor"),
                                 type = b.optString("type"), note = b.optString("note"),
+                                base = b.optString("base").ifBlank { b.optString("name") },
+                                baseEn = b.optString("baseEn").ifBlank { b.optString("en") },
+                                lineNote = b.optString("lineNote"),
                             )
                         },
                     )

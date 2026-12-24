@@ -2,6 +2,8 @@ package com.beanowners.beannote.ui
 import androidx.compose.runtime.saveable.rememberSaveable
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
@@ -119,7 +121,7 @@ fun OriginScreen(data: BeanData, onOpen: (Origin) -> Unit) {
                     Spacer(Modifier.height(8.dp))
                     Row {
                         if (o.beans.isNotEmpty()) {
-                            Badge("생두 ${o.beans.size}종", Coffee)
+                            Badge("생두 ${o.beans.map { it.base }.distinct().size}종", Coffee)
                             Spacer(Modifier.width(6.dp))
                         }
                         if (o.harvest.isNotBlank()) Badge("수확 " + o.harvest, Leaf)
@@ -135,6 +137,8 @@ fun OriginDetail(o: Origin) {
     var type by rememberSaveable(o.id) { mutableStateOf("전체") }
     val types = listOf("전체") + o.beans.map { it.type }.distinct()
     val beans = o.beans.filter { type == "전체" || it.type == type }
+    val groups = beans.groupBy { it.base }.toList()
+    val groupCount = o.beans.map { it.base }.distinct().size
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 8.dp)) {
         item {
             InfoCard {
@@ -147,14 +151,14 @@ fun OriginDetail(o: Origin) {
         if (o.beans.isNotEmpty()) {
             item {
                 Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 2.dp)) {
-                    Text("이 나라 생두 ${o.beans.size}종", style = MaterialTheme.typography.titleMedium,
+                    Text("이 나라 생두 ${groupCount}종 · 등급별 ${o.beans.size}개", style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                    Text("눌러서 자세히 보기 · 향미는 일반적인 경향이고 로트마다 달라요",
+                    Text("눌러서 등급별로 보기 · 향미는 일반적인 경향이고 로트마다 달라요",
                         fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             if (types.size > 2) item { ChipRow(types, type) { type = it } }
-            items(beans, key = { "bean-" + it.name }) { BeanCard(it) }
+            items(groups, key = { "bean-" + it.first }) { (_, list) -> BeanGroupCard(list) }
         }
         item {
             InfoCard {
@@ -183,37 +187,72 @@ fun beanTypeColor(t: String): Color = when (t) {
     else -> Coffee
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun BeanCard(b: GreenBean) {
-    var open by rememberSaveable(b.name) { mutableStateOf(false) }
+private fun BeanGroupCard(list: List<GreenBean>) {
+    val first = list.first()
+    var open by rememberSaveable(first.base) { mutableStateOf(false) }
+    var sel by rememberSaveable(first.base + "-sel") { mutableStateOf(0) }
+    val b = list[sel.coerceIn(0, list.size - 1)]
+    val types = list.map { it.type }.distinct()
     InfoCard(onClick = { open = !open }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(b.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                if (b.en.isNotBlank()) Text(b.en, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(first.base, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                if (first.baseEn.isNotBlank()) Text(first.baseEn, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Badge(b.type, beanTypeColor(b.type))
+            types.forEach { Spacer(Modifier.width(4.dp)); Badge(it, beanTypeColor(it)) }
         }
         Spacer(Modifier.height(6.dp))
-        Text(b.flavor, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.Medium)
-        Text(listOf(b.process, b.grade).filter { it.isNotBlank() }.joinToString(" · "),
+        val grades = list.map { it.grade }.filter { it.isNotBlank() && it != first.base }
+        if (grades.size > 1) {
+            Text("등급 " + grades.joinToString(" · "), fontSize = 13.sp, fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.primary)
+        } else {
+            Text(first.flavor, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Medium)
+        }
+        Text(listOf(first.process, first.region).filter { it.isNotBlank() }.joinToString(" · "),
             fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (open) {
-            Spacer(Modifier.height(8.dp))
-            InfoRow("지역", b.region)
-            InfoRow("등급", b.grade)
-            InfoRow("가공", b.process)
-            InfoRow("품종", b.varieties)
-            InfoRow("고도", b.altitude)
-            InfoRow("향미", b.flavor)
-            if (b.note.isNotBlank()) {
+            if (first.lineNote.isNotBlank() && list.size > 1) {
                 Spacer(Modifier.height(6.dp))
-                Text(b.note, style = MaterialTheme.typography.bodyMedium, lineHeight = 21.sp)
+                Text(first.lineNote, style = MaterialTheme.typography.bodyMedium, lineHeight = 21.sp)
+            }
+            if (list.size > 1) {
+                Spacer(Modifier.height(8.dp))
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    list.forEachIndexed { i, g ->
+                        FilterChip(selected = i == sel, onClick = { sel = i },
+                            label = { Text(g.grade.ifBlank { g.name }) })
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            Surface(color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(12.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(b.name, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        Badge(b.type, beanTypeColor(b.type))
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    InfoRow("향미", b.flavor)
+                    InfoRow("등급", b.grade)
+                    InfoRow("고도", b.altitude)
+                    InfoRow("가공", b.process)
+                    InfoRow("품종", b.varieties)
+                    InfoRow("지역", b.region)
+                    if (b.note.isNotBlank() && !(list.size > 1 && b.note == first.lineNote)) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(b.note, style = MaterialTheme.typography.bodyMedium, lineHeight = 21.sp)
+                    }
+                }
             }
         } else {
-            Text("자세히 ▾", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 4.dp))
+            Text(if (list.size > 1) "눌러서 등급별로 보기 ▾" else "자세히 ▾", fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
         }
     }
 }

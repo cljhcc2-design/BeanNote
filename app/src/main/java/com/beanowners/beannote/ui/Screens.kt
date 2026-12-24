@@ -12,6 +12,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.beanowners.beannote.data.BeanData
+import com.beanowners.beannote.data.GreenBean
+import androidx.compose.ui.graphics.Color
 import com.beanowners.beannote.data.NewsItem
 import com.beanowners.beannote.data.Origin
 import com.beanowners.beannote.data.Term
@@ -96,10 +98,11 @@ fun OriginScreen(data: BeanData, onOpen: (Origin) -> Unit) {
     val conts = listOf("전체") + data.origins.map { it.continent }.distinct()
     val list = data.origins.filter {
         (cont == "전체" || it.continent == cont) &&
-            matches(query, it.name, it.summary, it.varieties, it.processes, it.notes.joinToString(" "))
+            matches(query, it.name, it.summary, it.varieties, it.processes, it.notes.joinToString(" "),
+                it.beans.joinToString(" ") { b -> b.name + " " + b.en + " " + b.region + " " + b.flavor })
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
-        item { SearchField(query, { query = it }, "나라, 지역, 품종으로 찾기") }
+        item { SearchField(query, { query = it }, "나라, 지역, 품종, 생두 이름으로 찾기") }
         item { ChipRow(conts, cont) { cont = it } }
         item { Spacer(Modifier.height(6.dp)) }
         if (list.isEmpty()) item { EmptyState("찾는 산지가 없어요") }
@@ -112,9 +115,15 @@ fun OriginScreen(data: BeanData, onOpen: (Origin) -> Unit) {
                 }
                 Spacer(Modifier.height(6.dp))
                 Text(o.summary, style = MaterialTheme.typography.bodyMedium, maxLines = 2)
-                if (o.harvest.isNotBlank()) {
+                if (o.harvest.isNotBlank() || o.beans.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
-                    Badge("수확 " + o.harvest, Leaf)
+                    Row {
+                        if (o.beans.isNotEmpty()) {
+                            Badge("생두 ${o.beans.size}종", Coffee)
+                            Spacer(Modifier.width(6.dp))
+                        }
+                        if (o.harvest.isNotBlank()) Badge("수확 " + o.harvest, Leaf)
+                    }
                 }
             }
         }
@@ -123,6 +132,9 @@ fun OriginScreen(data: BeanData, onOpen: (Origin) -> Unit) {
 
 @Composable
 fun OriginDetail(o: Origin) {
+    var type by rememberSaveable(o.id) { mutableStateOf("전체") }
+    val types = listOf("전체") + o.beans.map { it.type }.distinct()
+    val beans = o.beans.filter { type == "전체" || it.type == type }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 8.dp)) {
         item {
             InfoCard {
@@ -131,6 +143,18 @@ fun OriginDetail(o: Origin) {
                 Spacer(Modifier.height(10.dp))
                 Text(o.summary, style = MaterialTheme.typography.bodyLarge, lineHeight = 24.sp)
             }
+        }
+        if (o.beans.isNotEmpty()) {
+            item {
+                Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 2.dp)) {
+                    Text("이 나라 생두 ${o.beans.size}종", style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    Text("눌러서 자세히 보기 · 향미는 일반적인 경향이고 로트마다 달라요",
+                        fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            if (types.size > 2) item { ChipRow(types, type) { type = it } }
+            items(beans, key = { "bean-" + it.name }) { BeanCard(it) }
         }
         item {
             InfoCard {
@@ -146,6 +170,50 @@ fun OriginDetail(o: Origin) {
                 SectionTitle("알아 둘 것")
                 o.notes.forEach { Bullet(it) }
             }
+        }
+    }
+}
+
+fun beanTypeColor(t: String): Color = when (t) {
+    "커머셜" -> Color(0xFF7A6A58)
+    "스페셜티" -> Color(0xFF4E7D4A)
+    "마이크로랏" -> Color(0xFF8A4FA3)
+    "로부스타" -> Color(0xFF9A6B1F)
+    "디카페인" -> Color(0xFF5B6B7A)
+    else -> Coffee
+}
+
+@Composable
+private fun BeanCard(b: GreenBean) {
+    var open by rememberSaveable(b.name) { mutableStateOf(false) }
+    InfoCard(onClick = { open = !open }) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(b.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                if (b.en.isNotBlank()) Text(b.en, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Badge(b.type, beanTypeColor(b.type))
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(b.flavor, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
+            fontWeight = FontWeight.Medium)
+        Text(listOf(b.process, b.grade).filter { it.isNotBlank() }.joinToString(" · "),
+            fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (open) {
+            Spacer(Modifier.height(8.dp))
+            InfoRow("지역", b.region)
+            InfoRow("등급", b.grade)
+            InfoRow("가공", b.process)
+            InfoRow("품종", b.varieties)
+            InfoRow("고도", b.altitude)
+            InfoRow("향미", b.flavor)
+            if (b.note.isNotBlank()) {
+                Spacer(Modifier.height(6.dp))
+                Text(b.note, style = MaterialTheme.typography.bodyMedium, lineHeight = 21.sp)
+            }
+        } else {
+            Text("자세히 ▾", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp))
         }
     }
 }

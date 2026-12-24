@@ -23,6 +23,21 @@ data class Origin(
     val varieties: String,
     val grades: String,
     val notes: List<String>,
+    val beans: List<GreenBean> = emptyList(),
+)
+
+/** 그 나라에서 거래되는 생두 하나 (유통명 기준) */
+data class GreenBean(
+    val name: String,
+    val en: String,
+    val region: String,
+    val grade: String,
+    val process: String,
+    val varieties: String,
+    val altitude: String,
+    val flavor: String,
+    val type: String,
+    val note: String,
 )
 
 data class NewsItem(
@@ -83,6 +98,15 @@ data class BeanData(
                         varieties = it.optString("varieties"),
                         grades = it.optString("grades"),
                         notes = it.optJSONArray("notes").strings(),
+                        beans = it.optJSONArray("beans").objects().map { b ->
+                            GreenBean(
+                                name = b.optString("name"), en = b.optString("en"),
+                                region = b.optString("region"), grade = b.optString("grade"),
+                                process = b.optString("process"), varieties = b.optString("varieties"),
+                                altitude = b.optString("altitude"), flavor = b.optString("flavor"),
+                                type = b.optString("type"), note = b.optString("note"),
+                            )
+                        },
                     )
                 },
                 news = o.optJSONArray("news").objects().map {

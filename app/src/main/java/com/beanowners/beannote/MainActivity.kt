@@ -56,6 +56,7 @@ private fun App() {
     val stack = remember { mutableStateListOf<Detail>() }
     var release by remember { mutableStateOf<Release?>(null) }
     var showInfo by remember { mutableStateOf(false) }
+    var quoteRefresh by remember { mutableIntStateOf(0) }
 
     suspend fun checkData(silent: Boolean) {
         val cur = data ?: return
@@ -90,7 +91,7 @@ private fun App() {
     val title = when (current) {
         is Detail.OfTerm -> current.term.name
         is Detail.OfOrigin -> current.origin.name
-        null -> listOf("산지별 정보", "품종·가공 사전", "시세·뉴스")[tab]
+        null -> listOf("산지별 정보", "품종·가공 사전", "커피 시세·주가", "뉴스")[tab]
     }
 
     Scaffold(
@@ -106,8 +107,8 @@ private fun App() {
                 },
                 actions = {
                     if (current == null) {
-                        IconButton(onClick = { scope.launch { checkData(false) } }) {
-                            Icon(Icons.Filled.Refresh, contentDescription = "학습 내용 새로고침")
+                        IconButton(onClick = { if (tab == 2) quoteRefresh++ else scope.launch { checkData(false) } }) {
+                            Icon(Icons.Filled.Refresh, contentDescription = "새로고침")
                         }
                         IconButton(onClick = { showInfo = true }) {
                             Icon(Icons.Filled.Info, contentDescription = "앱 정보")
@@ -122,7 +123,8 @@ private fun App() {
                 listOf(
                     Triple("산지", Icons.Filled.Place, 0),
                     Triple("사전", Icons.Filled.Search, 1),
-                    Triple("시세·뉴스", Icons.Filled.Notifications, 2),
+                    Triple("시세", TrendIcon, 2),
+                    Triple("뉴스", Icons.Filled.Notifications, 3),
                 ).forEach { (label, icon, i) ->
                     NavigationBarItem(
                         selected = tab == i, onClick = { tab = i },
@@ -143,6 +145,7 @@ private fun App() {
                 null -> when (tab) {
                     0 -> OriginScreen(d) { stack.add(Detail.OfOrigin(it)) }
                     1 -> DictionaryScreen(d) { stack.add(Detail.OfTerm(it)) }
+                    2 -> QuotesScreen(d, quoteRefresh)
                     else -> NewsScreen(d)
                 }
             }

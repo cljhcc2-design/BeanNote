@@ -33,6 +33,15 @@ data class NewsItem(
     val source: String,
 )
 
+/** 시세 화면에 보여줄 종목 (야후 파이낸스 코드) */
+data class QuoteDef(
+    val symbol: String,
+    val name: String,
+    val group: String,
+    val unit: String = "",
+    val note: String = "",
+)
+
 data class BeanData(
     val dataVersion: Int,
     val label: String,
@@ -40,6 +49,7 @@ data class BeanData(
     val terms: List<Term>,
     val origins: List<Origin>,
     val news: List<NewsItem>,
+    val quotes: List<QuoteDef> = emptyList(),
 ) {
     fun termById(id: String) = terms.firstOrNull { it.id == id }
     fun originById(id: String) = origins.firstOrNull { it.id == id }
@@ -84,6 +94,15 @@ data class BeanData(
                         source = it.optString("source"),
                     )
                 }.sortedByDescending { it.date },
+                quotes = o.optJSONArray("quotes").objects().map {
+                    QuoteDef(
+                        symbol = it.getString("symbol"),
+                        name = it.optString("name"),
+                        group = it.optString("group"),
+                        unit = it.optString("unit"),
+                        note = it.optString("note"),
+                    )
+                },
             )
         }
     }

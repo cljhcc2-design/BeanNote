@@ -1,6 +1,6 @@
 {
- "dataVersion": 24,
- "label": "생두 목록 재편(이름별 묶음·등급 구분, 확장)",
+ "dataVersion": 25,
+ "label": "품종 사전 확장(WCR 카탈로그 기준 신규 품종)",
  "updatedAt": "2026-12-24",
  "quotes": [
   {
@@ -2736,6 +2736,1051 @@
    "related": [
     "cupping",
     "defect-map"
+   ]
+  },
+  {
+   "id": "bourbon-colors",
+   "name": "레드 · 옐로 · 오렌지 버번",
+   "en": "Red / Yellow / Orange Bourbon",
+   "category": "품종",
+   "summary": "버번은 열매 색에 따라 이름이 갈려요. 유전적으로는 거의 같은 버번이고, 익은 체리 색이 달라요.",
+   "details": [
+    "레드 버번: 가장 흔한 버번. 르완다·부룬디·중미의 오래된 농장에 많아요.",
+    "옐로 버번: 브라질에서 발견된 노란 열매 버번. 꿀·노란 과일 같은 단맛으로 브라질 스페셜티 대표 품종이에요.",
+    "오렌지 버번: 엘살바도르·과테말라 등에서 보이는 주황 열매 버번. 소량 마이크로랏으로 나와요.",
+    "노란 열매는 익은 때를 눈으로 알기 어려워 수확 관리가 까다로워요.",
+    "핑크 버번은 이름과 달리 에티오피아 재래종 계열이라는 유전 분석이 있어서 따로 정리했어요."
+   ],
+   "related": [
+    "bourbon",
+    "pink-bourbon"
+   ]
+  },
+  {
+   "id": "french-mission",
+   "name": "프렌치 미션",
+   "en": "French Mission",
+   "category": "품종",
+   "summary": "19세기 말 프랑스 선교사들이 레위니옹(옛 부르봉섬)에서 동아프리카로 가져간 버번. 케냐·탄자니아 품종의 뿌리예요.",
+   "details": [
+    "케냐 SL 계열·K7 같은 품종이 이 계통에서 선발됐어요.",
+    "탄자니아 킬리만자로 지역의 오래된 나무에서 아직 볼 수 있어요.",
+    "컵은 버번처럼 단맛이 좋지만 병에 약해 지금은 거의 개량종으로 바뀌었어요."
+   ],
+   "related": [
+    "bourbon",
+    "sl28",
+    "kenya-varieties"
+   ]
+  },
+  {
+   "id": "bourbon-mayaguez",
+   "name": "버번 마야게스 139 · 71",
+   "en": "Bourbon Mayaguez 139 / 71",
+   "category": "품종",
+   "summary": "르완다·부룬디에 가장 많이 심긴 버번 선발종. 푸에르토리코 마야게스 연구소를 거쳐 들어와서 이런 이름이 붙었어요.",
+   "details": [
+    "BM139: 키가 크고 생육이 왕성하며 수확량이 많아요. 컵 품질이 아주 좋아 르완다 스페셜티의 대부분이 이 품종이에요(WCR).",
+    "BM71: 수확량이 중간이고 병에 약해 중간 고도에서 주로 키워요.",
+    "르완다 생두 견적서에 '레드 버번'이라고 적혀 있으면 대개 BM139예요."
+   ],
+   "related": [
+    "bourbon",
+    "jackson",
+    "mibirizi"
+   ]
+  },
+  {
+   "id": "jackson",
+   "name": "잭슨 2/1257",
+   "en": "Jackson 2/1257",
+   "category": "품종",
+   "summary": "르완다·부룬디에서 BM139와 함께 많이 심는 버번 계열 선발종. 생육이 왕성하고 수확량이 많아요.",
+   "details": [
+    "탄자니아의 잭슨 농장에서 선발된 계통으로 알려져 있어요.",
+    "컵은 버번 계열답게 단맛·붉은 과일이 좋아요.",
+    "부룬디 생두 정보에 '잭슨·미비리지·BM139'가 섞여 있다고 적히는 경우가 많아요."
+   ],
+   "related": [
+    "bourbon-mayaguez",
+    "mibirizi"
+   ]
+  },
+  {
+   "id": "mibirizi",
+   "name": "미비리지",
+   "en": "Mibirizi",
+   "category": "품종",
+   "summary": "르완다·부룬디 소농이 좋아하는 오래된 품종. 컵이 아주 좋고 가뭄에 강하지만 주요 병에 약해요.",
+   "details": [
+    "르완다 미비리지 선교 기지에서 퍼진 이름이에요. 계통은 티피카 쪽에 가깝다고 보는 자료가 많아요.",
+    "WCR은 컵 품질을 '뛰어남'으로 평가해요. 다만 녹병·CBD에 약해요.",
+    "우간다에서도 소농이 선호하는 품종이에요."
+   ],
+   "related": [
+    "bourbon-mayaguez",
+    "jackson"
+   ]
+  },
+  {
+   "id": "harar-rwanda",
+   "name": "하라 르완다",
+   "en": "Harar Rwanda",
+   "category": "품종",
+   "summary": "에티오피아 하라 지역 재래종이 르완다에 들어온 것. 컵은 좋지만 병에 약하고 나무 수명이 짧아요.",
+   "details": [
+    "르완다 커피 당국은 생산 수명이 짧아 더는 권하지 않아요(WCR).",
+    "에티오피아 '하라 롱베리' 생두와 같은 계통이에요."
+   ],
+   "related": [
+    "heirloom",
+    "mibirizi"
+   ]
+  },
+  {
+   "id": "nyasaland",
+   "name": "니아살랜드",
+   "en": "Nyasaland",
+   "category": "품종",
+   "summary": "말라위(옛 이름 니아살랜드)에서 우간다로 들어간 티피카 계열 품종. 컵은 좋지만 병에 약해요.",
+   "details": [
+    "우간다 엘곤산(부기슈) 소농이 많이 심어요. 우간다 부기슈 AA에서 자주 보이는 품종이에요.",
+    "WCR은 우간다 소농이 선호하는 품종으로 소개해요."
+   ],
+   "related": [
+    "typica",
+    "kp423"
+   ]
+  },
+  {
+   "id": "tekisic",
+   "name": "테키시크",
+   "en": "Tekisic (Improved Bourbon)",
+   "category": "품종",
+   "summary": "엘살바도르가 버번에서 골라낸 개량 버번. 아주 높은 고도에서 컵 품질이 뛰어나요.",
+   "details": [
+    "엘살바도르 커피연구소(ISIC)가 수십 년 동안 선발했어요. 이름은 원주민 말로 '사람의 일'이라는 뜻으로 알려져 있어요.",
+    "콩이 작은 편이고 단맛·꽃 같은 향이 좋아요. 녹병에는 약해요.",
+    "엘살바도르 CoE 출품 로트에서 가끔 보여요."
+   ],
+   "related": [
+    "bourbon",
+    "pacas"
+   ]
+  },
+  {
+   "id": "venecia",
+   "name": "베네시아",
+   "en": "Venecia",
+   "category": "품종",
+   "summary": "코스타리카 베네시아 지역에서 골라낸 버번 계열 품종. 비가 많은 지역에 잘 맞아요.",
+   "details": [
+    "녹병에 아주 약해요(WCR).",
+    "코스타리카 서부·북부 비 많은 산지에서 소량 재배해요. 마이크로밀 품종 로트로 가끔 나와요."
+   ],
+   "related": [
+    "bourbon",
+    "villa-sarchi"
+   ]
+  },
+  {
+   "id": "pache",
+   "name": "파체",
+   "en": "Pache",
+   "category": "품종",
+   "summary": "과테말라에서 발견된 티피카 돌연변이. 키가 작고 수확량은 중간, 컵은 좋아요.",
+   "details": [
+    "'파체 코문(Pache Común)'은 티피카 변이, '파체 콜리스(Pache Colis)'는 파체와 카투라가 섞인 것으로 알려져 있어요.",
+    "SCA 자료에는 '산 베르나르도'라는 다른 이름도 나와요.",
+    "주요 병에 약해서 많이 줄었어요(WCR)."
+   ],
+   "related": [
+    "typica",
+    "pacamara"
+   ]
+  },
+  {
+   "id": "villalobos",
+   "name": "비야로보스",
+   "en": "Villalobos",
+   "category": "품종",
+   "summary": "코스타리카에서 발견된 티피카 계열 왜성 변이. 바람에 강하고 높은 고도에 맞아요.",
+   "details": [
+    "빌라 사치와 비슷하게 키가 작아 촘촘히 심을 수 있어요.",
+    "코스타리카 마이크로밀에서 품종 로트로 소량 나와요."
+   ],
+   "related": [
+    "typica",
+    "villa-sarchi"
+   ]
+  },
+  {
+   "id": "san-ramon",
+   "name": "산 라몬",
+   "en": "San Ramon",
+   "category": "품종",
+   "summary": "코스타리카 산 라몬에서 발견된 티피카의 아주 작은 왜성 변이. 바람·가뭄에 강해요.",
+   "details": [
+    "가지 사이 마디가 아주 짧아 나무가 작고 빽빽해요.",
+    "수확량이 낮아 상업 재배는 드물고 육종 재료로 많이 쓰였어요."
+   ],
+   "related": [
+    "typica",
+    "villalobos"
+   ]
+  },
+  {
+   "id": "semperflorens",
+   "name": "셈퍼플로렌스",
+   "en": "Semperflorens",
+   "category": "품종",
+   "summary": "1년 내내 꽃이 피는 버번 변이. 브라질에서 발견됐어요.",
+   "details": [
+    "이름이 라틴어로 '늘 꽃이 피는'이라는 뜻이에요.",
+    "수확 시기를 정하기 어려워 상업 재배는 거의 없고 연구용이에요."
+   ],
+   "related": [
+    "bourbon"
+   ]
+  },
+  {
+   "id": "blue-mountain-variety",
+   "name": "블루마운틴(품종)",
+   "en": "Blue Mountain (variety)",
+   "category": "품종",
+   "summary": "자메이카 블루마운틴 지역의 티피카 선발종. 케냐·파푸아뉴기니·하와이에도 옮겨 심었어요.",
+   "details": [
+    "자메이카 블루마운틴 '산지 이름'과 다른 개념이에요. 다른 나라에서 자란 블루마운틴 품종 커피는 자메이카 블루마운틴이 아니에요.",
+    "커피열매병(CBD)에 비교적 견디는 편이라 케냐에서 한때 심었어요.",
+    "파푸아뉴기니 하이랜드의 오래된 농장 품종이 블루마운틴 계통이에요."
+   ],
+   "related": [
+    "typica",
+    "arusha"
+   ]
+  },
+  {
+   "id": "kona-typica",
+   "name": "코나 티피카",
+   "en": "Kona Typica (Guatemalan)",
+   "category": "품종",
+   "summary": "하와이 코나에서 자라는 티피카. 19세기 말 과테말라에서 들어온 티피카라 '과테말라 티피카'라고도 해요.",
+   "details": [
+    "코나 커피의 대부분이 이 품종이에요. 부드럽고 깨끗한 단맛이 특징이에요.",
+    "하와이에는 카투아이·마우이 모카(작은 콩 모카)·레드 버번도 있어요."
+   ],
+   "related": [
+    "typica",
+    "mokka-colombia"
+   ]
+  },
+  {
+   "id": "arusha",
+   "name": "아루샤",
+   "en": "Arusha",
+   "category": "품종",
+   "summary": "탄자니아 아루샤·메루산 지역의 티피카(또는 프렌치 미션) 계열 품종. 파푸아뉴기니에도 많이 심었어요.",
+   "details": [
+    "파푸아뉴기니 생두의 품종 칸에 '티피카·버번·아루샤'가 자주 적혀요.",
+    "부드러운 단맛, 은은한 산미."
+   ],
+   "related": [
+    "typica",
+    "blue-mountain-variety",
+    "french-mission"
+   ]
+  },
+  {
+   "id": "kent",
+   "name": "켄트",
+   "en": "Kent",
+   "category": "품종",
+   "summary": "1920~30년대 인도 마이소르의 켄트 농장에서 골라낸 품종. 녹병에 처음으로 강하다고 알려진 커피예요.",
+   "details": [
+    "SCA 자료는 '녹병 저항으로 선발된 첫 커피'로 소개해요. 다만 지금 녹병 균주에는 저항이 무너졌어요.",
+    "인도 S795(셀렉션 3)의 부모 중 하나이고, 탄자니아에도 많이 퍼졌어요.",
+    "탄자니아 생두 품종 칸의 '켄트'가 이 품종이에요."
+   ],
+   "related": [
+    "india-selections",
+    "typica"
+   ]
+  },
+  {
+   "id": "n39",
+   "name": "N39",
+   "en": "N39",
+   "category": "품종",
+   "summary": "탄자니아 대표 버번 계열 선발종. 1930년대 탄자니아 연구소에서 골라냈어요.",
+   "details": [
+    "탄자니아 킬리만자로·음베야 생두에 '켄트·N39·버번'으로 자주 적혀요.",
+    "컵은 밝은 산미와 단맛이 좋아요. 병에는 약한 편이에요.",
+    "탄자니아는 TaCRI 저항 품종(콤퍼짓 계열)으로 바꾸는 중이에요."
+   ],
+   "related": [
+    "bourbon",
+    "kent"
+   ]
+  },
+  {
+   "id": "criollo",
+   "name": "크리오요 · 아라비고",
+   "en": "Criollo / Arabigo",
+   "category": "품종",
+   "summary": "중남미에서 '옛날부터 있던 티피카'를 부르는 통칭. 특정 품종 이름이라기보다 지역 이름이에요.",
+   "details": [
+    "멕시코·과테말라 '크리오요', 브라질 '나시오날', 쿠바 '아라비고'처럼 나라마다 불러요.",
+    "대부분 티피카 계열이라 깨끗하고 부드러운 컵이에요."
+   ],
+   "related": [
+    "typica",
+    "pluma-hidalgo"
+   ]
+  },
+  {
+   "id": "pluma-hidalgo",
+   "name": "플루마 이달고",
+   "en": "Pluma Hidalgo",
+   "category": "품종",
+   "summary": "멕시코 오악사카 플루마 이달고 지역의 티피카 계열 품종. 산지 이름이 품종 이름처럼 쓰여요.",
+   "details": [
+    "가벼운 바디, 꽃향, 초콜릿.",
+    "멕시코 '오악사카 플루마' 생두가 이 품종·지역이에요."
+   ],
+   "related": [
+    "typica",
+    "criollo"
+   ]
+  },
+  {
+   "id": "caripe",
+   "name": "카리페 크리오요",
+   "en": "Caripe Criollo",
+   "category": "품종",
+   "summary": "베네수엘라의 오래된 티피카 계열 품종. 콩이 크고 컵이 좋아요(WCR).",
+   "details": [
+    "베네수엘라 동부 카리페 지역에서 이름이 왔어요.",
+    "지역 품종이라 국제 유통은 드물어요."
+   ],
+   "related": [
+    "criollo",
+    "monte-claro"
+   ]
+  },
+  {
+   "id": "garnica",
+   "name": "가르니카",
+   "en": "Garnica",
+   "category": "품종",
+   "summary": "멕시코가 만든 문도노보 × 옐로 카투라 교배종. 카투아이와 비슷한 계통이에요.",
+   "details": [
+    "멕시코 커피연구소(옛 INMECAFE)가 1960년대에 개발했어요.",
+    "키가 작고 수확량이 좋지만 녹병에 약해요."
+   ],
+   "related": [
+    "caturra",
+    "mundo-novo"
+   ]
+  },
+  {
+   "id": "acaia",
+   "name": "아카이아",
+   "en": "Acaiá",
+   "category": "품종",
+   "summary": "브라질 IAC가 문도노보에서 골라낸 큰 콩 품종. 기계 수확에 맞게 키가 큰 나무예요.",
+   "details": [
+    "이름은 원주민 말로 '큰 열매'라는 뜻으로 알려져 있어요. 콩이 크고 고르게 생겼어요.",
+    "만치케이라 지 미나스 등 브라질 고지대 스페셜티에서 보여요."
+   ],
+   "related": [
+    "mundo-novo",
+    "brazil-varieties"
+   ]
+  },
+  {
+   "id": "ethiopia-local-names",
+   "name": "쿠루메 · 월리쇼 · 데가",
+   "en": "Kurume / Wolisho / Dega",
+   "category": "품종",
+   "summary": "에티오피아 농가가 부르는 재래종 이름들. 연구소 번호(74110 등)와 달리 지역에서 불러온 이름이에요.",
+   "details": [
+    "쿠루메: 작은 콩, 키가 큰 나무. 예가체프·시다마에서 많이 보여요. 꽃·시트러스가 선명해요.",
+    "월리쇼: 콩이 크고 나무가 큰 재래종.",
+    "데가: 고지대에서 잘 자라는 재래종.",
+    "같은 이름이라도 마을마다 실제 유전자가 다를 수 있어요. 견적서에 이 이름이 나오면 '그 지역 재래종'으로 이해하면 돼요."
+   ],
+   "related": [
+    "heirloom",
+    "e74158"
+   ]
+  },
+  {
+   "id": "ethiopia-jarc-more",
+   "name": "에티오피아 연구소 품종(추가)",
+   "en": "More JARC selections",
+   "category": "품종",
+   "summary": "짐마 농업연구소(JARC)가 낸 번호 품종들. 74110·74158 말고도 여러 개가 있어요.",
+   "details": [
+    "74140: CBD 저항 선발종. 남부에 많이 보급됐어요.",
+    "74165·75227: 남부·서부 보급 선발종.",
+    "744·741: 서부 짐마 지역 선발종.",
+    "아바부나·멜코-CH2: 에티오피아 하이브리드·선발종으로 수확량이 많아요.",
+    "번호 품종은 대부분 1970년대 커피열매병(CBD) 대유행 뒤에 골라낸 저항 품종이에요."
+   ],
+   "related": [
+    "e74158",
+    "heirloom"
+   ]
+  },
+  {
+   "id": "gesha-1931",
+   "name": "게샤 1931 · 게샤 빌리지 계통",
+   "en": "Gesha 1931 / Gesha Village selections",
+   "category": "품종",
+   "summary": "에티오피아 게샤 빌리지 농장이 게샤 숲에서 다시 모은 게샤 계통. 파나마 게이샤(T2722)와는 다른 갈래예요.",
+   "details": [
+    "'1931'은 영국 탐사대가 게샤 숲에서 종자를 모은 해에서 따온 상품명이에요.",
+    "일리가(Illubabor Forest)·오마 등 수집 지점 이름을 붙인 로트도 있어요.",
+    "파나마 게이샤보다 과일·향신료 느낌이 더 있다는 평이 있어요."
+   ],
+   "related": [
+    "gesha",
+    "fake-gesha"
+   ]
+  },
+  {
+   "id": "bernardina",
+   "name": "베르나르디나",
+   "en": "Bernardina",
+   "category": "품종",
+   "summary": "엘살바도르 농장에서 발견된 희귀 품종. 유전 분석에서 에티오피아 재래종 계열로 나왔어요.",
+   "details": [
+    "처음엔 특이한 나무 한 그루로 발견돼 따로 키운 품종이에요.",
+    "게이샤처럼 꽃·과일 향이 강해 대회와 경매에 나와요.",
+    "물량이 아주 적어 국내 유통은 거의 없어요."
+   ],
+   "related": [
+    "gesha",
+    "heirloom"
+   ]
+  },
+  {
+   "id": "marshell",
+   "name": "마르셀(마셜)",
+   "en": "Marshell",
+   "category": "품종",
+   "summary": "페루에서 주목받은 품종. 유래는 분명하지 않고 버번 돌연변이로 추정해요.",
+   "details": [
+    "2019년 페루 CoE 우승 로트의 품종이에요.",
+    "오렌지 꽃·자몽·바닐라 같은 향으로 알려졌어요.",
+    "이름만 같고 유전적으로 다른 나무가 섞였을 수 있어 정보를 조심해서 봐요."
+   ],
+   "related": [
+    "bourbon",
+    "fake-gesha"
+   ]
+  },
+  {
+   "id": "abyssinia",
+   "name": "아비시니아(인도네시아)",
+   "en": "Abyssinia",
+   "category": "품종",
+   "summary": "1920~30년대 에티오피아에서 인도네시아 자바로 들여온 재래종 계열. 자바·발리에서 소량 키워요.",
+   "details": [
+    "'아비시니아'는 에티오피아의 옛 이름이에요.",
+    "인도네시아 스페셜티 로트에 '아비시니아'가 적히면 이 계통이에요. 꽃·과일 향이 있어요."
+   ],
+   "related": [
+    "heirloom",
+    "java",
+    "indonesia-varieties"
+   ]
+  },
+  {
+   "id": "indonesia-varieties",
+   "name": "인도네시아 품종 한눈에",
+   "en": "Indonesian varieties",
+   "category": "품종",
+   "summary": "수마트라·자바·술라웨시는 품종이 아주 섞여 있어요. 견적서에 자주 나오는 이름을 모았어요.",
+   "details": [
+    "아텡(Ateng): '아체 텡가'에서 온 이름. 대부분 카티모르 계열이에요.",
+    "시가라룽(Sigarar Utang): 수마트라 대표 품종. 티모르 하이브리드 계열과 티피카·버번이 섞인 것으로 알려져 있고, 빨리 열매를 맺어요.",
+    "팀팀(Tim Tim): 수마트라에서 티모르 하이브리드를 부르는 이름.",
+    "가요 1·가요 2: 아체 가요 지역 선발종.",
+    "안둥사리(Andungsari): 인도네시아 커피카카오연구소(ICCRI) 선발 카티모르 계열.",
+    "S795 계열(라시나·라시나): 인도에서 들어온 S795.",
+    "베르겐달·시디칼랑: 오래된 티피카 계열. 만델링 최상위 로트에서 가끔 보여요.",
+    "카르티카 1·2: ICCRI가 낸 카티모르 계열 품종. 그늘 재배에 잘 맞고 녹병에 강해요(WCR)."
+   ],
+   "related": [
+    "catimor",
+    "timor-hybrid",
+    "india-selections"
+   ]
+  },
+  {
+   "id": "sigarar-utang",
+   "name": "시가라룽",
+   "en": "Sigarar Utang",
+   "category": "품종",
+   "summary": "수마트라에서 가장 많이 심는 품종 중 하나. 열매를 빨리 맺고 수확량이 많아요.",
+   "details": [
+    "이름은 현지어로 '빚을 갚는'이라는 뜻으로, 빨리 수확해서 빚을 갚게 해 준다는 의미로 알려져 있어요.",
+    "티모르 하이브리드 계열과 티피카·버번이 섞였다고 알려져 있어요.",
+    "만델링·린통 생두의 품종 칸에 자주 나와요. 허브·흙내, 묵직한 바디."
+   ],
+   "related": [
+    "indonesia-varieties",
+    "timor-hybrid"
+   ]
+  },
+  {
+   "id": "ab3-java",
+   "name": "AB3 자바 · BP 계열",
+   "en": "AB3 Java / BP lines",
+   "category": "품종",
+   "summary": "자바 지역 품종들. AB3는 그늘 재배에 맞고 컵이 좋아요(WCR).",
+   "details": [
+    "AB3: 에티오피아 계열이 섞인 자바 선발종으로 알려져 있어요.",
+    "BPL10 자바: 녹병에 견디고 생육이 왕성해요. 자바 안에서만 조금 심어요.",
+    "'자바' 품종(에티오피아 아비시니아 계통)과 이름이 비슷해서 헷갈리기 쉬워요."
+   ],
+   "related": [
+    "java",
+    "abyssinia"
+   ]
+  },
+  {
+   "id": "kp423",
+   "name": "KP423",
+   "en": "KP423",
+   "category": "품종",
+   "summary": "우간다에서 많이 심는 품종. 가뭄·녹병에 견디지만 커피열매병(CBD)에 약해요(WCR).",
+   "details": [
+    "케냐 계통에서 골라낸 선발종이에요.",
+    "우간다 부기슈·르웬조리 지역 아라비카 품종 칸에 자주 보여요."
+   ],
+   "related": [
+    "nyasaland",
+    "sl28"
+   ]
+  },
+  {
+   "id": "pop3303",
+   "name": "팝 3303/21",
+   "en": "Pop3303/21",
+   "category": "품종",
+   "summary": "르완다 연구소가 퍼뜨린 녹병·가뭄·CBD에 견디는 품종(WCR).",
+   "details": [
+    "카티모르 계열 선발종으로 알려져 있어요.",
+    "르완다 '레드 버번' 생두에 일부 섞여 들어오기도 해요."
+   ],
+   "related": [
+    "rab-c15",
+    "catimor"
+   ]
+  },
+  {
+   "id": "rab-c15",
+   "name": "RAB C15",
+   "en": "RAB C15",
+   "category": "품종",
+   "summary": "르완다 농업위원회(RAB)가 낸 키 큰 저항 품종. 수확량이 많고 녹병·CBD에 강해요(WCR).",
+   "details": [
+    "르완다가 BM139 일색에서 벗어나려고 보급하는 품종이에요.",
+    "컵 평가는 아직 쌓이는 중이에요."
+   ],
+   "related": [
+    "bourbon-mayaguez",
+    "pop3303"
+   ]
+  },
+  {
+   "id": "catimor-129",
+   "name": "카티모르 129(니카)",
+   "en": "Catimor 129 (Nyika)",
+   "category": "품종",
+   "summary": "말라위·잠비아·짐바브웨에서 흔한 카티모르 선발종. 키가 작고 수확량이 많으며 녹병·CBD에 강해요(WCR).",
+   "details": [
+    "말라위에서는 '니카'라는 이름으로도 불러요.",
+    "잠비아 AA 생두의 품종 칸에 '카티모르'로 적히는 경우가 대부분 이 계통이에요."
+   ],
+   "related": [
+    "catimor",
+    "agaro"
+   ]
+  },
+  {
+   "id": "agaro",
+   "name": "아가로",
+   "en": "Agaro",
+   "category": "품종",
+   "summary": "에티오피아 아가로 지역에서 수집해 말라위에 심은 재래종 계열 품종.",
+   "details": [
+    "말라위 북부(미수쿠 힐스 등)에서 게이샤·카티모르와 함께 보여요.",
+    "꽃·홍차 같은 에티오피아 느낌이 나요."
+   ],
+   "related": [
+    "heirloom",
+    "catimor-129"
+   ]
+  },
+  {
+   "id": "cuscatleco",
+   "name": "쿠스카틀레코",
+   "en": "Cuscatleco",
+   "category": "품종",
+   "summary": "엘살바도르의 사르치모르 계열 품종. 중간 고도에 맞고 녹병·일부 선충에 강해요(WCR).",
+   "details": [
+    "엘살바도르 옛 이름 '쿠스카틀란'에서 따왔어요.",
+    "엘살바도르 농가가 녹병 위기 뒤 많이 바꿔 심었어요."
+   ],
+   "related": [
+    "sarchimor",
+    "parainema"
+   ]
+  },
+  {
+   "id": "catisic",
+   "name": "카티식",
+   "en": "Catisic",
+   "category": "품종",
+   "summary": "엘살바도르 ISIC가 낸 카티모르 계열. 더운 저지대와 산성 토양에 맞고 수확량이 많아요(WCR).",
+   "details": [
+    "이름이 '카티모르 + ISIC(연구소)'에서 왔어요.",
+    "컵 품질은 평범한 편이라 커머셜 물량에 많이 들어가요."
+   ],
+   "related": [
+    "catimor",
+    "cuscatleco"
+   ]
+  },
+  {
+   "id": "costa-rica-95",
+   "name": "코스타리카 95",
+   "en": "Costa Rica 95",
+   "category": "품종",
+   "summary": "코스타리카 커피연구소(ICAFE)가 1995년 무렵 낸 카티모르 계열. 수확량이 많고 녹병에 강했어요.",
+   "details": [
+    "더운 저지대와 산성 토양에 맞아요(WCR).",
+    "녹병 저항이 일부 무너졌다는 보고가 있어요.",
+    "코스타리카 커머셜 생두에 흔해요."
+   ],
+   "related": [
+    "catimor",
+    "obata"
+   ]
+  },
+  {
+   "id": "oro-azteca",
+   "name": "오로 아즈테카",
+   "en": "Oro Azteca",
+   "category": "품종",
+   "summary": "멕시코 국립연구소(INIFAP)가 낸 카티모르 계열 저항 품종. 수확량이 많아요(WCR).",
+   "details": [
+    "이름은 '아즈텍의 금'이라는 뜻이에요.",
+    "멕시코 치아파스 커머셜 생두에 자주 섞여 있어요."
+   ],
+   "related": [
+    "catimor",
+    "garnica"
+   ]
+  },
+  {
+   "id": "catie-lines",
+   "name": "CATIE 카티모르·사르치모르 계통(T5175 · T8667 · T5296)",
+   "en": "CATIE lines",
+   "category": "품종",
+   "summary": "코스타리카 CATIE 연구소 번호가 붙은 카티모르·사르치모르 계통. 중미 저항 품종의 부모로 많이 쓰였어요.",
+   "details": [
+    "T5175·T8667: 카티모르. 저지대 고수확, 비료를 많이 먹고 개체가 고르지 않을 수 있어요(WCR).",
+    "T5296: 사르치모르. 중간 고도에 맞아요. 센트로아메리카노(H1)의 부모예요.",
+    "견적서에 'T8667' 같은 번호가 적혀 있으면 이 계통이에요."
+   ],
+   "related": [
+    "catimor",
+    "sarchimor",
+    "h1-centroamericano"
+   ]
+  },
+  {
+   "id": "puerto-rico-varieties",
+   "name": "프론톤 · 리마니(푸에르토리코)",
+   "en": "Frontón / Limaní",
+   "category": "품종",
+   "summary": "푸에르토리코 연구소의 녹병 저항 품종들.",
+   "details": [
+    "프론톤: 카티모르 계열. 일찍 열매를 맺고 수확량이 많으며 녹병에 강해요(WCR).",
+    "리마니: 사르치모르 계열의 잘 알려지지 않은 푸에르토리코 품종(WCR).",
+    "푸에르토리코 '야우코 셀렉토' 같은 고급 생두는 여전히 티피카·버번 중심이에요."
+   ],
+   "related": [
+    "catimor",
+    "sarchimor"
+   ]
+  },
+  {
+   "id": "iapar59",
+   "name": "IAPAR 59",
+   "en": "IAPAR 59",
+   "category": "품종",
+   "summary": "브라질 파라나 연구소(IAPAR)가 낸 사르치모르. 빌라 사치 × 티모르 하이브리드 832/2 계열이에요.",
+   "details": [
+    "수확량이 많고 녹병·선충에 강해요. 중간 고도에 맞아요(WCR).",
+    "브라질·중미 저항 품종의 부모로 많이 쓰였어요."
+   ],
+   "related": [
+    "sarchimor",
+    "ipr-varieties"
+   ]
+  },
+  {
+   "id": "ipr-varieties",
+   "name": "IPR 103 · IPR 107",
+   "en": "IPR 103 / IPR 107",
+   "category": "품종",
+   "summary": "브라질 IAPAR(지금은 IDR-Paraná)가 낸 품종들.",
+   "details": [
+    "IPR 103: 더위·가뭄·척박한 땅에 견뎌요(WCR).",
+    "IPR 107: 녹병에 아주 강하고 높은 고도·기계 수확에 맞아요(WCR).",
+    "브라질 남부 파라나주 농가에서 보여요."
+   ],
+   "related": [
+    "iapar59",
+    "brazil-varieties"
+   ]
+  },
+  {
+   "id": "catigua",
+   "name": "카치과 MG2",
+   "en": "Catiguá MG2",
+   "category": "품종",
+   "summary": "브라질 EPAMIG가 낸 카투아이 × 티모르 하이브리드 계열. 스페셜티 품질을 노리고 만들었어요.",
+   "details": [
+    "가뭄에 견디고 녹병에 강해요(WCR).",
+    "미나스제라이스 스페셜티 농장에서 늘고 있어요."
+   ],
+   "related": [
+    "catuai",
+    "timor-hybrid",
+    "paraiso"
+   ]
+  },
+  {
+   "id": "paraiso",
+   "name": "파라이소",
+   "en": "Paraíso",
+   "category": "품종",
+   "summary": "브라질 미나스(UFV·EPAMIG)의 옐로 카투아이 × 티모르 하이브리드 계열. 키가 작고 수확량이 아주 많아요.",
+   "details": [
+    "녹병에 강하고 노란 열매예요(WCR).",
+    "브라질 남부 미나스 농장 품종 칸에 '파라이소 MG H419-1'처럼 적혀요."
+   ],
+   "related": [
+    "catuai",
+    "catigua"
+   ]
+  },
+  {
+   "id": "icatu",
+   "name": "이카투",
+   "en": "Icatu",
+   "category": "품종",
+   "summary": "브라질 IAC가 로부스타와 아라비카를 교잡한 뒤 문도노보·카투아이와 다시 교배해 만든 품종. 로부스타 피가 섞였어요.",
+   "details": [
+    "로부스타 유전자 덕분에 녹병에 강하고 생육이 왕성해요.",
+    "열매가 빨간 것·노란 것이 있어요. 키가 큰 나무예요.",
+    "카투카이(카투아이 × 이카투)의 부모예요."
+   ],
+   "related": [
+    "robusta",
+    "mundo-novo",
+    "brazil-varieties"
+   ]
+  },
+  {
+   "id": "monte-claro",
+   "name": "몬테 클라로",
+   "en": "Monte Claro",
+   "category": "품종",
+   "summary": "베네수엘라의 키 작은 품종. 컵이 좋고 선충·녹병에 견뎌요(WCR).",
+   "details": [
+    "베네수엘라 지역 품종이라 국제 유통은 드물어요."
+   ],
+   "related": [
+    "caripe"
+   ]
+  },
+  {
+   "id": "milenio",
+   "name": "밀레니오 H10",
+   "en": "Milenio H10",
+   "category": "품종",
+   "summary": "F1 하이브리드. 수확량이 아주 많고 녹병에 강해요(WCR).",
+   "details": [
+    "F1이라 씨앗으로 키우면 형질이 흩어져서 묘목은 조직배양으로 만들어요.",
+    "코스타리카 등에서 시험·보급됐어요."
+   ],
+   "related": [
+    "f1-hybrid",
+    "h1-centroamericano"
+   ]
+  },
+  {
+   "id": "h1-centroamericano",
+   "name": "센트로아메리카노 H1",
+   "en": "Centroamericano H1",
+   "category": "품종",
+   "summary": "중미에서 가장 많이 퍼진 F1 하이브리드. 사르치모르 T5296 × 루메 수단 계열이에요.",
+   "details": [
+    "수확량이 많고 녹병에 강하면서 컵도 좋아요(WCR).",
+    "루메 수단(에티오피아·수단 야생 계통)을 부모로 써서 향이 좋아요.",
+    "니카라과·온두라스·코스타리카 품종 로트에서 'H1'로 자주 보여요."
+   ],
+   "related": [
+    "f1-hybrid",
+    "sudan-rume",
+    "catie-lines"
+   ]
+  },
+  {
+   "id": "h3",
+   "name": "H3",
+   "en": "H3",
+   "category": "품종",
+   "summary": "F1 하이브리드. 높은 고도에서 수확량과 컵 품질이 좋아요(WCR).",
+   "details": [
+    "카투라 × 에티오피아 재래종 계열 교배로 알려져 있어요.",
+    "중미 고지대 시험 품종이에요."
+   ],
+   "related": [
+    "f1-hybrid",
+    "casiopea"
+   ]
+  },
+  {
+   "id": "casiopea",
+   "name": "카시오페아",
+   "en": "Casiopea",
+   "category": "품종",
+   "summary": "카투라 × 에티오피아 재래종 F1 하이브리드. 높은 고도에서 컵이 좋아요(WCR).",
+   "details": [
+    "수확량이 많고 꽃·과일 향이 좋다는 평이에요.",
+    "에티오피아 쪽 부모 덕분에 재래종 같은 향이 나요. 녹병 저항은 약한 편이에요."
+   ],
+   "related": [
+    "f1-hybrid",
+    "h3"
+   ]
+  },
+  {
+   "id": "mundo-maya",
+   "name": "문도 마야 EC16",
+   "en": "Mundo Maya EC16",
+   "category": "품종",
+   "summary": "F1 하이브리드. 토양이 건강하면 수확량이 아주 많고 그늘 재배에 맞아요(WCR).",
+   "details": [
+    "ECOM·CIRAD 계열 F1 품종이에요.",
+    "멕시코·중미 그늘 재배 농가에 보급돼요."
+   ],
+   "related": [
+    "f1-hybrid",
+    "ec-hybrids"
+   ]
+  },
+  {
+   "id": "ec-hybrids",
+   "name": "에발루나 · 나야리타 · 문도멕스 · 에스페란사",
+   "en": "Evaluna EC18 / Nayarita EC19 / MundoMex EC15 / Esperanza",
+   "category": "품종",
+   "summary": "ECOM·CIRAD가 낸 F1 하이브리드 묶음. 'EC 번호'가 붙어요.",
+   "details": [
+    "에발루나 EC18: 높은 고도에서 수확량이 많아요(WCR).",
+    "나야리타 EC19: 높은 고도에서 수확량·컵 모두 좋아요(WCR).",
+    "문도멕스 EC15: 수확량·컵이 좋고 그늘 재배에 맞아요(WCR).",
+    "에스페란사 L4A5: 생산성이 아주 높고 녹병에 견디며 습한 곳에 맞아요(WCR).",
+    "모두 F1이라 조직배양 묘목으로 보급해요."
+   ],
+   "related": [
+    "f1-hybrid",
+    "mundo-maya",
+    "starmaya"
+   ]
+  },
+  {
+   "id": "chandragiri",
+   "name": "찬드라기리",
+   "en": "Chandragiri",
+   "category": "품종",
+   "summary": "인도 CCRI가 낸 빌라 사치 × 티모르 하이브리드 계열 왜성 품종. 수확량이 많아요.",
+   "details": [
+    "인도 카르나타카 아라비카 농장에서 S795 다음으로 흔해요.",
+    "콩이 크고 녹병에 비교적 강해요."
+   ],
+   "related": [
+    "india-selections",
+    "sarchimor"
+   ]
+  },
+  {
+   "id": "india-sln",
+   "name": "인도 셀렉션 5B · 6 · 9",
+   "en": "India Sln.5B / Sln.6 / Sln.9",
+   "category": "품종",
+   "summary": "인도 CCRI의 번호 품종들.",
+   "details": [
+    "셀렉션 5B: 로부스타·리베리카 계열 유전자가 섞여 녹병에 아주 강해요(WCR).",
+    "셀렉션 6: 중간~높은 고도용. 녹병 저항과 수확량이 좋아요(WCR).",
+    "셀렉션 9: 티모르 하이브리드 계열이 섞인 저항 품종이에요."
+   ],
+   "related": [
+    "india-selections",
+    "chandragiri"
+   ]
+  },
+  {
+   "id": "yunnan-catimor",
+   "name": "윈난 카티모르 P계열",
+   "en": "Yunnan Catimor (P-lines)",
+   "category": "품종",
+   "summary": "중국 윈난 커피의 대부분을 차지하는 카티모르. 1980년대 이후 대량 보급됐어요.",
+   "details": [
+    "P1·P2·P3 같은 번호로 불러요.",
+    "녹병에 강하고 수확량이 많지만 컵이 평범해서, 최근 윈난은 게이샤·티피카·SL 계열 시험 재배를 늘리고 있어요.",
+    "무산소·내추럴 같은 가공으로 단점을 보완한 로트가 늘었어요."
+   ],
+   "related": [
+    "catimor"
+   ]
+  },
+  {
+   "id": "robusta-groups",
+   "name": "로부스타 두 갈래(코닐론 · 로부스타)",
+   "en": "Conilon vs Robusta groups",
+   "category": "품종",
+   "summary": "카네포라는 크게 '기니 계열'과 '콩고 계열'로 나뉘어요. 브라질에서는 이 둘을 코닐론·로부스타로 구분해요.",
+   "details": [
+    "코닐론: 콩고 계열 중 SG1 그룹. 가뭄에 강하고 키가 작은 편. 브라질 에스피리투산투가 중심.",
+    "로부스타(브라질 의미): SG2 그룹. 나무가 크고 열매가 크며 병에 강해요. 혼도니아(아마존)가 중심.",
+    "아마조니카(로부스타 아마조니쿠): 혼도니아에서 두 계열을 섞은 교잡 클론들. 브라질 파인 로부스타 대회 로트에 많아요.",
+    "로부스타는 자가 수분이 안 돼서 여러 클론을 섞어 심어야 열매가 잘 맺혀요."
+   ],
+   "related": [
+    "robusta",
+    "fine-robusta",
+    "brazil-robusta-clones"
+   ]
+  },
+  {
+   "id": "brazil-robusta-clones",
+   "name": "브라질 로부스타 클론(BRS · 비토리아)",
+   "en": "Brazil Robusta clones (BRS / Vitória)",
+   "category": "품종",
+   "summary": "브라질 엠브라파(Embrapa)와 에스피리투산투 연구소(Incaper)가 낸 카네포라 클론들.",
+   "details": [
+    "BRS 1216·2314·2357·3210 등: 엠브라파 혼도니아의 '로부스타 아마조니쿠' 클론. 수확량이 많고 컵이 좋아 파인 로부스타에 쓰여요.",
+    "코닐론 비토리아 Incaper 8142: 에스피리투산투의 대표 코닐론. 13개 클론을 섞어 심는 품종이에요.",
+    "클론마다 익는 시기가 달라 따로 수확하면 품질이 올라가요."
+   ],
+   "related": [
+    "robusta-groups",
+    "fine-robusta"
+   ]
+  },
+  {
+   "id": "vietnam-robusta-clones",
+   "name": "베트남 로부스타 클론(TR4 · TR9 · TR11 · TRS1)",
+   "en": "Vietnam Robusta clones",
+   "category": "품종",
+   "summary": "베트남 서부고원 연구소(WASI)가 낸 로부스타 클론들. 'TR'은 '고원 로부스타'라는 뜻이에요.",
+   "details": [
+    "TR4·TR9·TR11: 콩이 크고 수확량이 많은 접목용 클론. 닥락 등에서 노목을 갈아 심을 때 많이 써요.",
+    "TRS1: 씨앗으로 키우는 품종(종자 품종).",
+    "콩이 커서 S18 비율이 높아지고, 녹병에도 비교적 강해요.",
+    "베트남은 오래된 나무에 새 클론을 접붙이는 '재생 사업'으로 생산성을 유지해요."
+   ],
+   "related": [
+    "robusta",
+    "grafting"
+   ]
+  },
+  {
+   "id": "uganda-kr",
+   "name": "우간다 KR 클론(KR1~KR10)",
+   "en": "Uganda KR clones",
+   "category": "품종",
+   "summary": "우간다 국립커피연구소(NaCORI)가 낸 로부스타 클론. 커피 시들음병(CWD)에 강해요.",
+   "details": [
+    "1990년대 우간다 로부스타를 휩쓴 시들음병에 대응해 만든 클론이에요.",
+    "KR은 '카웨리(연구소 지명) 저항'이라는 뜻으로 알려져 있어요.",
+    "우간다 로부스타 생산 회복의 핵심이 된 품종이에요."
+   ],
+   "related": [
+    "robusta",
+    "uganda"
+   ]
+  },
+  {
+   "id": "nemaya",
+   "name": "네마야",
+   "en": "Nemaya",
+   "category": "품종",
+   "summary": "선충에 강한 로부스타 대목(뿌리용 나무). 아라비카를 이 뿌리에 접붙여 키워요(WCR).",
+   "details": [
+    "아라비카 품종이 아니고 뿌리로만 쓰여요.",
+    "중미 선충 피해 지역에서 접목 묘목으로 써요."
+   ],
+   "related": [
+    "grafting",
+    "robusta"
+   ]
+  },
+  {
+   "id": "arabusta",
+   "name": "아라부스타",
+   "en": "Arabusta",
+   "category": "품종",
+   "summary": "아라비카와 로부스타를 인공 교배한 종간 잡종. 코트디부아르에서 만들었어요.",
+   "details": [
+    "로부스타 염색체를 두 배로 늘려 아라비카와 교배했어요.",
+    "아라비카와 로부스타 중간 맛을 노렸지만 열매가 잘 안 맺혀 널리 퍼지진 않았어요."
+   ],
+   "related": [
+    "robusta",
+    "arabica",
+    "icatu"
+   ]
+  },
+  {
+   "id": "aramosa",
+   "name": "아라모사",
+   "en": "Aramosa",
+   "category": "품종",
+   "summary": "아라비카 × 라세모사 교잡종. 카페인이 적고 단맛이 나는 실험 품종이에요.",
+   "details": [
+    "브라질 IAC 연구 품종이에요.",
+    "카페인이 일반 아라비카의 절반 안팎이라는 자료가 있어요. 열에도 강해요."
+   ],
+   "related": [
+    "racemosa",
+    "natural-decaf-plants"
+   ]
+  },
+  {
+   "id": "natural-decaf-plants",
+   "name": "자연 저카페인 커피나무",
+   "en": "Naturally low-caffeine coffee plants",
+   "category": "품종",
+   "summary": "카페인을 거의 만들지 않는 아라비카 나무들. 디카페인 공정 없이 저카페인 커피를 만들 수 있어 연구 중이에요.",
+   "details": [
+    "2004년 브라질 IAC가 에티오피아 수집 계통에서 카페인이 거의 없는 나무(AC1 등)를 찾았다고 발표했어요.",
+    "라우리나(부르봉 푸앵튀)는 카페인이 일반의 절반 정도인 자연 변이예요.",
+    "수확량이 낮아 아직 상업 물량은 아주 적어요."
+   ],
+   "related": [
+    "laurina",
+    "decaf",
+    "aramosa"
    ]
   }
  ],

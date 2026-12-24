@@ -1,7 +1,100 @@
 {
- "dataVersion": 19,
- "label": "17회차 학습(유명 생산자·브라질 품종·수율·시장·향미 휠)",
- "updatedAt": "2026-12-23",
+ "dataVersion": 20,
+ "label": "커피 시세·주가 화면 추가 + 17회차 학습",
+ "updatedAt": "2026-12-24",
+ "quotes": [
+  {
+   "symbol": "KC=F",
+   "name": "아라비카 커피 선물",
+   "group": "원두 시세",
+   "unit": "¢/lb",
+   "note": "ICE 뉴욕, 최근월물"
+  },
+  {
+   "symbol": "CC=F",
+   "name": "코코아 선물",
+   "group": "원두 시세",
+   "unit": "$/t",
+   "note": "카페 메뉴 원가 참고"
+  },
+  {
+   "symbol": "KRW=X",
+   "name": "원/달러 환율",
+   "group": "환율",
+   "unit": "원",
+   "note": "생두 수입 단가에 바로 영향"
+  },
+  {
+   "symbol": "BRL=X",
+   "name": "헤알/달러 환율",
+   "group": "환율",
+   "unit": "헤알",
+   "note": "헤알이 약하면 브라질 농가가 더 팔아요"
+  },
+  {
+   "symbol": "026960.KS",
+   "name": "동서",
+   "group": "국내 커피 주식",
+   "unit": "원",
+   "note": "맥심·카누"
+  },
+  {
+   "symbol": "003920.KS",
+   "name": "남양유업",
+   "group": "국내 커피 주식",
+   "unit": "원",
+   "note": "커피믹스·컵커피"
+  },
+  {
+   "symbol": "SBUX",
+   "name": "스타벅스",
+   "group": "해외 커피 주식",
+   "unit": "$",
+   "note": ""
+  },
+  {
+   "symbol": "NSRGY",
+   "name": "네슬레",
+   "group": "해외 커피 주식",
+   "unit": "$",
+   "note": "네스카페·네스프레소 (미국 ADR)"
+  },
+  {
+   "symbol": "KDP",
+   "name": "큐리그 닥터페퍼",
+   "group": "해외 커피 주식",
+   "unit": "$",
+   "note": "JDE 피츠 인수"
+  },
+  {
+   "symbol": "LKNCY",
+   "name": "루이싱 커피",
+   "group": "해외 커피 주식",
+   "unit": "$",
+   "note": "중국 최대 커피 체인"
+  },
+  {
+   "symbol": "BROS",
+   "name": "더치 브로스",
+   "group": "해외 커피 주식",
+   "unit": "$",
+   "note": "미국 드라이브스루 커피"
+  },
+  {
+   "symbol": "WEST",
+   "name": "웨스트록 커피",
+   "group": "해외 커피 주식",
+   "unit": "$",
+   "note": "미국 로스팅·원료 공급"
+  },
+  {
+   "symbol": "JVA",
+   "name": "커피 홀딩",
+   "group": "해외 커피 주식",
+   "unit": "$",
+   "note": "미국 생두 수입·유통"
+  }
+ ],
  "terms": [
   {
    "id": "arabica",
